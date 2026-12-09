@@ -5,18 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тест: Цундере ли ты?</title>
 <style>
+  * { box-sizing: border-box; }
   body { font-family: sans-serif; background: #ffeef4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; }
-  .card { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 8px 20px rgba(255,105,180,0.2); max-width: 400px; width: 100%; text-align: center; }
-  h1 { color: #ff4d88; font-size: 22px; }
-  p { font-size: 18px; color: #333; margin: 20px 0; }
-  button { background: #ff4d88; color: white; border: none; padding: 12px 25px; font-size: 16px; border-radius: 12px; cursor: pointer; margin: 8px; width: 110px; }
+  .card { background: white; padding: 25px 20px; border-radius: 20px; box-shadow: 0 8px 20px rgba(255,105,180,0.2); max-width: 380px; width: 100%; text-align: center; }
+  h1 { color: #ff4d88; font-size: 20px; margin-top: 0; line-height: 1.4; }
+  p { font-size: 17px; color: #333; margin: 18px 0; line-height: 1.4; }
+  button { background: #ff4d88; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 12px; cursor: pointer; margin: 6px; width: 105px; }
   button:hover { background: #e6005c; }
-  pre { background: #fff5f8; padding: 15px; border-radius: 12px; font-size: 14px; text-align: left; display: inline-block; }
+  .cat-box { background: #fff5f8; padding: 15px; border-radius: 14px; margin-top: 15px; }
+  pre { margin: 0 auto 10px auto; font-size: 16px; line-height: 1.2; text-align: left; display: inline-block; color: #444; }
+  .quote { font-size: 15px; color: #ff4d88; font-weight: bold; margin: 0; }
 </style>
 </head>
 <body>
 <div class="card" id="app">
-  <h1>=== ТЕСТ: ЦУНДЕРЕ ЛИ ТЫ? ===</h1>
+  <h1>=== ТЕСТ ===<br>ЦУНДЕРЕ ЛИ ТЫ?</h1>
   <p id="q">1. Ты грубишь человеку, когда он тебе нравится?</p>
   <button onclick="ans(1)">Да</button>
   <button onclick="ans(0)">Нет</button>
@@ -37,18 +40,27 @@
     if (step < questions.length) {
       document.getElementById("q").innerText = questions[step];
     } else {
-      let res = "", cat = "";
+      let res = "", cat = "", quote = "";
       if (pisteet >= 3) {
         res = "Ты на 100% ЦУНДЕРЕ! Бака! >///<";
-        cat = "   /\\_/\\\n  ( >///< ) < Я-я вовсе не ради тебя это сделала, бака!!\n  /  づ  づ";
+        cat = "  /\\_/\\\n( >///< )\n /  づ  づ";
+        quote = "«Я-я вовсе не ради тебя это сделала, бака!!»";
       } else if (pisteet >= 1) {
         res = "В тебе есть немного цундере, но ты стараешься это скрывать. D:<";
-        cat = "   /\\_/\\\n  ( >_< ) < Ну... может быть, чуть-чуть...\n  /  |  |";
+        cat = "  /\\_/\\\n( >_< )\n /  |  |";
+        quote = "«Ну... может быть, чуть-чуть...»";
       } else {
         res = "Ты вообще не цундере, а обычный милый человек :3!";
-        cat = "   /\\_/\\\n  ( ^ w ^ ) < Мяу!\n  /  づ♡づ";
+        cat = "  /\\_/\\\n( ^ w ^ )\n /  づ♡づ";
+        quote = "«Мяу!»";
       }
-      document.getElementById("app").innerHTML = `<h1>--- РЕЗУЛЬТАТ ---</h1><p>${res}</p><pre>${cat}</pre>`;
+      document.getElementById("app").innerHTML = `
+        <h1>--- РЕЗУЛЬТАТ ---</h1>
+        <p>${res}</p>
+        <div class="cat-box">
+          <pre>${cat}</pre>
+          <p class="quote">${quote}</p>
+        </div>`;
     }
   }
 </script>
