@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: Цундере ли ты?</title>
+<style>
+  body { font-family: sans-serif; background: #ffeef4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; }
+  .card { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 8px 20px rgba(255,105,180,0.2); max-width: 400px; width: 100%; text-align: center; }
+  h1 { color: #ff4d88; font-size: 22px; }
+  p { font-size: 18px; color: #333; margin: 20px 0; }
+  button { background: #ff4d88; color: white; border: none; padding: 12px 25px; font-size: 16px; border-radius: 12px; cursor: pointer; margin: 8px; width: 110px; }
+  button:hover { background: #e6005c; }
+  pre { background: #fff5f8; padding: 15px; border-radius: 12px; font-size: 14px; text-align: left; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="card" id="app">
+  <h1>=== ТЕСТ: ЦУНДЕРЕ ЛИ ТЫ? ===</h1>
+  <p id="q">1. Ты грубишь человеку, когда он тебе нравится?</p>
+  <button onclick="ans(1)">Да</button>
+  <button onclick="ans(0)">Нет</button>
+</div>
+
+<script>
+  const questions = [
+    "1. Ты грубишь человеку, когда он тебе нравится?",
+    "2. Ты говоришь 'мне вообще плевать!', хотя на самом деле переживаешь?",
+    "3. Ты краснеешь, когда тебе делают комплимент, и сразу злишься?",
+    "4. Ты делаешь что-то хорошее для друга, но говоришь 'я это не для тебя сделал(а) !?"
+  ];
+  let step = 0, pisteet = 0;
+
+  function ans(val) {
+    pisteet += val;
+    step++;
+    if (step < questions.length) {
+      document.getElementById("q").innerText = questions[step];
+    } else {
+      let res = "", cat = "";
+      if (pisteet >= 3) {
+        res = "Ты на 100% ЦУНДЕРЕ! Бака! >///<";
+        cat = "   /\\_/\\\n  ( >///< ) < Я-я вовсе не ради тебя это сделала, бака!!\n  /  づ  づ";
+      } else if (pisteet >= 1) {
+        res = "В тебе есть немного цундере, но ты стараешься это скрывать. D:<";
+        cat = "   /\\_/\\\n  ( >_< ) < Ну... может быть, чуть-чуть...\n  /  |  |";
+      } else {
+        res = "Ты вообще не цундере, а обычный милый человек :3!";
+        cat = "   /\\_/\\\n  ( ^ w ^ ) < Мяу!\n  /  づ♡づ";
+      }
+      document.getElementById("app").innerHTML = `<h1>--- РЕЗУЛЬТАТ ---</h1><p>${res}</p><pre>${cat}</pre>`;
+    }
+  }
+</script>
+</body>
+</html>
