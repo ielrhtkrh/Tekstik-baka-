@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тест: Цундере ли ты?</title>
+<title>Tsundere Test</title>
 <style>
   * { box-sizing: border-box; }
   body { font-family: sans-serif; background: #ffeef4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; }
   .card { background: white; padding: 25px 20px; border-radius: 20px; box-shadow: 0 8px 20px rgba(255,105,180,0.2); max-width: 380px; width: 100%; text-align: center; }
   h1 { color: #ff4d88; font-size: 20px; margin-top: 0; line-height: 1.4; }
   p { font-size: 17px; color: #333; margin: 18px 0; line-height: 1.4; }
-  button { background: #ff4d88; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 12px; cursor: pointer; margin: 6px; width: 105px; }
+  button { background: #ff4d88; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 12px; cursor: pointer; margin: 6px; min-width: 105px; }
   button:hover { background: #e6005c; }
+  .lang-btn { display: block; width: 80%; margin: 10px auto; font-size: 17px; }
   .cat-box { background: #fff5f8; padding: 15px; border-radius: 14px; margin-top: 15px; }
   pre { margin: 0 auto 10px auto; font-size: 16px; line-height: 1.2; text-align: left; display: inline-block; color: #444; }
   .quote { font-size: 15px; color: #ff4d88; font-weight: bold; margin: 0; }
@@ -19,48 +20,105 @@
 </head>
 <body>
 <div class="card" id="app">
-  <h1>=== ТЕСТ ===<br>ЦУНДЕРЕ ЛИ ТЫ?</h1>
-  <p id="q">1. Ты грубишь человеку, когда он тебе нравится?</p>
-  <button onclick="ans(1)">Да</button>
-  <button onclick="ans(0)">Нет</button>
+  <h1>Choose language /<br>Valitse kieli / Выбери язык</h1>
+  <button class="lang-btn" onclick="start('ru')">Русский 🇷🇺</button>
+  <button class="lang-btn" onclick="start('en')">English 🇬🇧</button>
+  <button class="lang-btn" onclick="start('fi')">Suomi 🇫🇮</button>
 </div>
 
 <script>
-  const questions = [
-    "1. Ты грубишь человеку, когда он тебе нравится?",
-    "2. Ты говоришь 'мне вообще плевать!', хотя на самом деле переживаешь?",
-    "3. Ты краснеешь, когда тебе делают комплимент, и сразу злишься?",
-    "4. Ты делаешь что-то хорошее для друга, но говоришь 'я это не для тебя сделал(а) !?"
-  ];
-  let step = 0, pisteet = 0;
+  const data = {
+    ru: {
+      title: "=== ТЕСТ ===<br>ЦУНДЕРЕ ЛИ ТЫ?",
+      yes: "Да",
+      no: "Нет",
+      resTitle: "--- РЕЗУЛЬТАТ ---",
+      questions: [
+        "1. Ты грубишь человеку, когда он тебе нравится?",
+        "2. Ты говоришь 'мне вообще плевать!', хотя на самом деле переживаешь?",
+        "3. Ты краснеешь, когда тебе делают комплимент, и сразу злишься?",
+        "4. Ты делаешь что-то хорошее для друга, но говоришь 'я это не для тебя сделал(а) !?"
+      ],
+      results: [
+        { text: "Ты на 100% ЦУНДЕРЕ! Бака! >///<", quote: "«Я-я вовсе не ради тебя это сделала, бака!!»" },
+        { text: "В тебе есть немного цундере, но ты стараешься это скрывать. D:<", quote: "«Ну... может быть, чуть-чуть...»" },
+        { text: "Ты вообще не цундере, а обычный милый человек :3!", quote: "«Мяу!»" }
+      ]
+    },
+    en: {
+      title: "=== TEST ===<br>ARE YOU A TSUNDERE?",
+      yes: "Yes",
+      no: "No",
+      resTitle: "--- RESULT ---",
+      questions: [
+        "1. Are you rude to someone just because you like them?",
+        "2. Do you say 'I don't care at all!' when you actually care a lot?",
+        "3. Do you blush when given a compliment and immediately get mad?",
+        "4. Do you do something nice for a friend, then say 'I didn't do it for you!'?"
+      ],
+      results: [
+        { text: "You are 100% TSUNDERE! Baka! >///<", quote: "«I-it's not like I made this for you or anything, baka!!»" },
+        { text: "You have a little bit of tsundere in you, though you try to hide it. D:<", quote: "«W-well... maybe just a little...»" },
+        { text: "You're not a tsundere at all, just a normal sweet person :3!", quote: "«Meow!»" }
+      ]
+    },
+    fi: {
+      title: "=== TESTI ===<br>OLETKO TSUNDERE?",
+      yes: "Kyllä",
+      no: "Ei",
+      resTitle: "--- TULOS ---",
+      questions: [
+        "1. Oletko töykeä ihmiselle, josta oikeasti pidät?",
+        "2. Sanotko 'ei mua kiinnosta yhtään!', vaikka oikeasti välität?",
+        "3. Punastutko kohteliaisuudesta ja suutut heti sen jälkeen?",
+        "4. Teetkö jotain kivaa kaverille, mutta sanot 'en mä tätä sun takia tehnyt!'?"
+      ],
+      results: [
+        { text: "Olet 100% TSUNDERE! Baka! >///<", quote: "«E-en mä tätä sun takia tehnyt, baka!!»" },
+        { text: "Sinussa on hieman tsunderea, vaikka yrität peittää sen. D:<", quote: "«N-no... ehkä ihan vähän...»" },
+        { text: "Et ole yhtään tsundere, vaan tavallinen kiltti ihminen :3!", quote: "«Miau!»" }
+      ]
+    }
+  };
+
+  let lang = "ru", step = 0, pisteet = 0;
+
+  function start(selected) {
+    lang = selected;
+    step = 0;
+    pisteet = 0;
+    const t = data[lang];
+    document.getElementById("app").innerHTML = `
+      <h1>${t.title}</h1>
+      <p id="q">${t.questions[0]}</p>
+      <button onclick="ans(1)">${t.yes}</button>
+      <button onclick="ans(0)">${t.no}</button>
+    `;
+  }
 
   function ans(val) {
     pisteet += val;
     step++;
-    if (step < questions.length) {
-      document.getElementById("q").innerText = questions[step];
+    const t = data[lang];
+    if (step < t.questions.length) {
+      document.getElementById("q").innerText = t.questions[step];
     } else {
-      let res = "", cat = "", quote = "";
+      let idx = 2, cat = "  /\\_/\\\n( ^ w ^ )\n /  づ♡づ";
       if (pisteet >= 3) {
-        res = "Ты на 100% ЦУНДЕРЕ! Бака! >///<";
+        idx = 0;
         cat = "  /\\_/\\\n( >///< )\n /  づ  づ";
-        quote = "«Я-я вовсе не ради тебя это сделала, бака!!»";
       } else if (pisteet >= 1) {
-        res = "В тебе есть немного цундере, но ты стараешься это скрывать. D:<";
+        idx = 1;
         cat = "  /\\_/\\\n( >_< )\n /  |  |";
-        quote = "«Ну... может быть, чуть-чуть...»";
-      } else {
-        res = "Ты вообще не цундере, а обычный милый человек :3!";
-        cat = "  /\\_/\\\n( ^ w ^ )\n /  づ♡づ";
-        quote = "«Мяу!»";
       }
       document.getElementById("app").innerHTML = `
-        <h1>--- РЕЗУЛЬТАТ ---</h1>
-        <p>${res}</p>
+        <h1>${t.resTitle}</h1>
+        <p>${t.results[idx].text}</p>
         <div class="cat-box">
           <pre>${cat}</pre>
-          <p class="quote">${quote}</p>
-        </div>`;
+          <p class="quote">${t.results[idx].quote}</p>
+        </div>
+      `;
     }
   }
 </script>
